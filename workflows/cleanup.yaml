@@ -1,0 +1,6 @@
+steps:
+  - id: clear_cache
+    run: ./clear-cache.sh
+  - id: backup
+    depnds: clear_cache
+    run: ./backup.sh
