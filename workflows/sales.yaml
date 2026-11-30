@@ -9,7 +9,7 @@ steps:
     with:
       input: ${ORDERS}
       script: |
-        const total = input.reduce((sum, order) => sum + order.amount, 0);
+        const total = input.map((order) => order.amount).reduce((a, b) => a + b);
         const today = new Date().toISOString().slice(0, 10);
         return today + ": " + input.length + " orders, $" + total;
     output: SUMMARY
