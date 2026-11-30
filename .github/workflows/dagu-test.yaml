@@ -19,5 +19,3 @@ jobs:
         if: always()
         with:
           report_paths: dagu-test.xml
-          detailed_summary: true
-          include_passed: true
