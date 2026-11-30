@@ -1,0 +1,23 @@
+name: dagu-test
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dagucloud/setup-dagu@v1
+      - run: dagu test --format junit workflows/ > dagu-test.xml
+      - uses: mikepenz/action-junit-report@v6
+        if: always()
+        with:
+          report_paths: dagu-test.xml
+          detailed_summary: true
+          include_passed: true

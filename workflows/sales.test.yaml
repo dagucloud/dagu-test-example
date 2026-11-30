@@ -1,0 +1,38 @@
+real: [summary]
+mocks:
+  fetch:
+    stdout: '[{"amount": 120}, {"amount": 80}]'
+  post: {}
+  handler_on.failure: {}
+
+cases:
+  - name: sums up the day's orders
+    expect:
+      status: succeeded
+      steps:
+        summary:
+          stdout:
+            contains: "2 orders, $200"
+
+  - name: a day without orders sums up to zero
+    mocks:
+      fetch:
+        stdout: '[]'
+    expect:
+      status: succeeded
+      steps:
+        summary:
+          stdout:
+            contains: "0 orders, $0"
+        handler_on.failure: not_started
+
+  - name: an API error pages on-call
+    mocks:
+      fetch:
+        exit_code: 22
+    expect:
+      status: failed
+      steps:
+        summary: aborted
+        post: aborted
+        handler_on.failure: succeeded

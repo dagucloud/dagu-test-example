@@ -1,0 +1,27 @@
+steps:
+  - id: fetch
+    run: curl -fsS https://api.example.com/orders/today
+    output: ORDERS
+
+  - id: summary
+    depends: fetch
+    action: js.run
+    with:
+      input: ${ORDERS}
+      script: |
+        const total = input.reduce((sum, order) => sum + order.amount, 0);
+        const today = new Date().toISOString().slice(0, 10);
+        return today + ": " + input.length + " orders, $" + total;
+    output: SUMMARY
+
+  - id: post
+    depends: summary
+    action: http.request
+    with:
+      method: POST
+      url: https://hooks.example.com/sales
+      body: '{"text": "${SUMMARY}"}'
+
+handler_on:
+  failure:
+    run: ./page-oncall.sh
