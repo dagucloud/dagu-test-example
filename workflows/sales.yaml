@@ -4,7 +4,7 @@ steps:
     output: ORDERS
 
   - id: summary
-    depends: fetch
+    depnds: fetch
     action: js.run
     with:
       input: ${ORDERS}
